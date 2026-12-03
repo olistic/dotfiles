@@ -27,3 +27,5 @@ node_modules/
 
 # Git worktrees
 .worktrees/
+
+**/.claude/settings.local.json
