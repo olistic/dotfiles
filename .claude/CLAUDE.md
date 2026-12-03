@@ -50,6 +50,7 @@
 - NEVER use `find` or `ls` via Bash to search for files — use the Glob tool
 - Reserve Bash for commands that genuinely require shell execution (git, npm, build tools, etc.)
 - Always use `git branch -D` when deleting branches — squash & merge leaves them "unmerged" to git
+- NEVER use Herdr's `dev` machine (`hc … --on dev`, `dev/…` terminals) unless I explicitly ask — it holds personal projects, which must not mix with work
 
 ## Worktrees
 
