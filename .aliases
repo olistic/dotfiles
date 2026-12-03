@@ -10,6 +10,8 @@ alias -- -="cd -"
 alias dl="cd ~/Downloads"
 alias dt="cd ~/Desktop"
 alias p="cd ~/Projects"
+# Personal projects live in the PC's dev container, not on this Mac.
+alias dev="ssh -t pc podman exec -it dev tmux new -A -s main"
 alias g="git"
 
 # Use bat as cat replacement
