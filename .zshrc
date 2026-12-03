@@ -23,7 +23,9 @@ done;
 
 # Make Homebrew installation available. Also exports $HOMEBREW_PREFIX, which
 # the plugin paths below reuse instead of forking `brew --prefix` again.
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Linux (the PC's dev container) has no Homebrew: its packages live in /usr.
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+ZSH_PLUGIN_DIR="${HOMEBREW_PREFIX:-/usr}/share"
 
 # Initialize the completion system.
 autoload -Uz compinit; compinit
@@ -35,7 +37,7 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 eval "$(starship init zsh)"
 
 # Zsh plugins.
-source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source $ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # Activate mise (manages Node.js, Python, Rust, Java, etc.).
 eval "$(mise activate zsh)"
@@ -51,4 +53,4 @@ eval "$(zoxide init zsh)"
 
 # Must be sourced last: it wraps ZLE widgets, including the ones fzf binds
 # to Ctrl+R, Ctrl+T and Alt+C above.
-source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
