@@ -13,6 +13,7 @@ SYMLINKS=(
   .gitignore
   .hushlogin
   .path
+  .tmux.conf
   .vim
   .vimrc
   .zshrc
