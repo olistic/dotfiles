@@ -17,6 +17,7 @@ cask 'zed'
 cask 'docker-desktop'
 cask 'figma'
 cask 'ghostty'
+cask 'herdr-app'
 cask 'ngrok'
 cask 'postman'
 
