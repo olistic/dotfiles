@@ -83,6 +83,20 @@ mise use --global java@zulu-17
 mise use --global foundry@latest
 
 ###############################################################################
+# Docker Desktop                                                              #
+###############################################################################
+
+# Publish container ports on localhost unless a port names another address, so
+# a project's database is never reachable from the LAN or another machine by
+# default. Docker Desktop ignores daemon.json's "ip" for this; it takes effect
+# the next time Docker Desktop starts.
+docker_settings=~/Library/Group\ Containers/group.com.docker/settings-store.json
+mkdir -p "$(dirname "$docker_settings")"
+[[ -f "$docker_settings" ]] || echo '{}' > "$docker_settings"
+jq '.PortBindingBehavior = "default-local-port-binding"' "$docker_settings" > "$docker_settings.tmp" \
+  && mv "$docker_settings.tmp" "$docker_settings"
+
+###############################################################################
 # Dotfiles                                                                    #
 ###############################################################################
 
