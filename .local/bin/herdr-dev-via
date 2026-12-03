@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Herdr's --via command for the PC's dev container: `hc machine add --name dev --via herdr-dev-via`.
+# ssh joins its arguments into one line for the remote shell, so the shell line Herdr passes is
+# re-quoted here; otherwise it reaches `sh -c` split into words.
+set -euo pipefail
+
+exec ssh -T pc podman exec -i dev sh -c "$(printf %q "$1")"
