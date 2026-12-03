@@ -21,6 +21,7 @@
 - One logical change per commit
 - NEVER push directly to main/master — use feature branches
 - NEVER commit secrets, credentials, or tokens
+- Chains of dependent PRs are GitHub stacked PRs (`gh extension install github/gh-stack`): create them with `gh stack init`/`gh stack submit`, or link existing PRs bottom to top with `gh stack link <pr> <pr> ...`. After a lower PR merges, update the rest with `gh stack sync` locally (it rebases with your own signing), not the website's "Rebase stack" button, which makes unsigned commits
 - `--amend --no-edit` is ONLY for fixing a typo or mistake in the immediately preceding commit (same logical concern). Follow-up changes — even small ones — ALWAYS get a new commit.
 
 ## Naming
