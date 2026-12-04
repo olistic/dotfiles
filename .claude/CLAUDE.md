@@ -50,8 +50,9 @@
 - NEVER use `find` or `ls` via Bash to search for files — use the Glob tool
 - Reserve Bash for commands that genuinely require shell execution (git, npm, build tools, etc.)
 - Always use `git branch -D` when deleting branches — squash & merge leaves them "unmerged" to git
-- NEVER use Herdr's `dev` machine (`hc … --on dev`, `dev/…` terminals) unless I explicitly ask — it holds personal projects, which must not mix with work
+- NEVER use Herdr's `homelab` machine (`hc … --on homelab`, `homelab/…` terminals) unless I explicitly ask — it holds personal projects, which must not mix with work
 
 ## Worktrees
 
 - Worktree directory: `.worktrees/` (local to each project root)
+- ALWAYS make changes to a repo in a new worktree, branched from the up-to-date default branch (`git fetch` first) — NEVER in the main checkout, which other sessions share. Reading and exploring don't need one
