@@ -52,6 +52,7 @@
 - Reserve Bash for commands that genuinely require shell execution (git, npm, build tools, etc.)
 - Always use `git branch -D` when deleting branches — squash & merge leaves them "unmerged" to git
 - NEVER use Herdr's `homelab` machine (`hc … --on homelab`, `homelab/…` terminals) unless I explicitly ask — it holds personal projects, which must not mix with work
+- NEVER send Slack messages — save them as drafts for me to review and send, without asking first
 
 ## Worktrees
 
