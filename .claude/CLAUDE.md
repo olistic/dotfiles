@@ -55,3 +55,4 @@
 ## Worktrees
 
 - Worktree directory: `.worktrees/` (local to each project root)
+- ALWAYS make changes to a repo in a new worktree, branched from the up-to-date default branch (`git fetch` first) — NEVER in the main checkout, which other sessions share. Reading and exploring don't need one
