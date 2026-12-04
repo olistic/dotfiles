@@ -10,8 +10,10 @@ alias -- -="cd -"
 alias dl="cd ~/Downloads"
 alias dt="cd ~/Desktop"
 alias p="cd ~/Projects"
-# Personal projects live in the PC's dev container, not on this Mac.
-alias dev="ssh -t pc podman exec -it -e TERM dev tmux new -A -s main"
+# Personal projects live in the PC's dev container, not on this Mac. The dev user runs it there.
+alias dev="ssh -t dev@pc podman exec -it -e TERM dev tmux new -A -s main"
+# Deploys olistic/home's pc/ after showing what's new on main; the dev container can't.
+alias pc-deploy="ssh -t pc pc-deploy"
 alias g="git"
 
 # Use bat as cat replacement

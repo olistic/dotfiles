@@ -4,4 +4,5 @@
 # re-quoted here; otherwise it reaches `sh -c` split into words.
 set -euo pipefail
 
-exec ssh -T pc podman exec -i dev sh -c "$(printf %q "$1")"
+# As dev, the user that runs the container on the PC (olistic runs the homelab services).
+exec ssh -T dev@pc podman exec -i dev sh -c "$(printf %q "$1")"
