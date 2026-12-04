@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Deploys olistic/home's pc/ on the PC: `pc-deploy`, or `pc-deploy <commit>`.
+# The commit comes from GitHub as this Mac sees it, never from the PC: the PC verifies everything against it.
+# Without access to the repository from here, pass main's commit hash, copied from GitHub.
+set -euo pipefail
+
+commit="${1:-}"
+if [[ -z "$commit" ]]; then
+  commit="$(git ls-remote git@github.com:olistic/home.git refs/heads/main 2>/dev/null | cut -f1)" || true
+fi
+if [[ ! "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Couldn't read main from GitHub: run pc-deploy <full hash of main's commit>, copied from GitHub." >&2
+  exit 1
+fi
+exec ssh -t pc sudo /usr/local/sbin/pc-deploy "$commit"

@@ -30,6 +30,7 @@ DIR_SYMLINKS=(
   .config/zed/keymap.json
   .config/zed/settings.json
   .local/bin/herdr-dev-via
+  .local/bin/pc-deploy
   .ssh/config
 )
 
