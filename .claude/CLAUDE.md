@@ -17,6 +17,7 @@
 ## Commit conventions
 
 - Use [Conventional Commits](https://www.conventionalcommits.org) with scope when applicable
+- PR titles follow the same Conventional Commits format, since squash and merge makes the title the commit message
 - Keep descriptions under 72 characters, imperative mood
 - One logical change per commit
 - NEVER push directly to main/master — use feature branches
