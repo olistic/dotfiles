@@ -27,6 +27,14 @@ done;
 [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 ZSH_PLUGIN_DIR="${HOMEBREW_PREFIX:-/usr}/share"
 
+# The Claude Code GitHub plugin's MCP server reads this token. Reuse the
+# gh login so each machine's token keeps its own access limits. Must run
+# after Homebrew setup: on macOS, gh lives under $HOMEBREW_PREFIX.
+if command -v gh > /dev/null && token="$(gh auth token 2> /dev/null)"; then
+  export GITHUB_PERSONAL_ACCESS_TOKEN="$token"
+fi
+unset token
+
 # Initialize the completion system.
 autoload -Uz compinit; compinit
 
