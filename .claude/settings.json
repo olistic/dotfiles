@@ -121,7 +121,8 @@
       "Read(~/.pypirc)",
       "Read(~/.gem/credentials)",
       "Read(~/Library/Keychains/**)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
   "enableAllProjectMcpServers": false,
   "hooks": {
