@@ -28,20 +28,30 @@ source bootstrap.sh
 
 Set your terminal font to **JetBrainsMono Nerd Font** for Starship prompt icons and ligatures. In iTerm2: Settings > Profiles > Text > Font.
 
-### SSH key
+### SSH keys
 
-Generate an Ed25519 SSH key and add it to GitHub for both authentication and commit signing:
+Generate one key per machine, on that machine, and never copy private keys between machines. Use separate keys for authentication and commit signing, so the signing key can be rotated or revoked without losing SSH access.
+
+Authentication key:
 
 ```bash
 ssh-keygen -t ed25519 -C "your@email.com"
 gh ssh-key add ~/.ssh/id_ed25519.pub --title "my-mac (auth)" --type authentication
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "my-mac (signing)" --type signing
 ```
 
-Create `~/.ssh/allowed_signers` for local signature verification:
+Signing key, with the email you'll commit with as its comment:
 
 ```bash
-echo "$(git config user.email) $(cat ~/.ssh/id_ed25519.pub)" > ~/.ssh/allowed_signers
+ssh-keygen -t ed25519 -C "your@email.com" -f ~/.ssh/id_ed25519_signing
+gh ssh-key add ~/.ssh/id_ed25519_signing.pub --title "my-mac (signing)" --type signing
+```
+
+Title GitHub keys `<machine> (<purpose>)`, adding context when the machine name alone is ambiguous (e.g. `matias-mbp exodus (signing)`). For signed commits to show as verified, the commit email must be a verified email on the GitHub account.
+
+Add the signing key to `~/.ssh/allowed_signers` for local signature verification:
+
+```bash
+echo "$(git config user.email) namespaces=\"git\" $(cut -d' ' -f1,2 ~/.ssh/id_ed25519_signing.pub)" >> ~/.ssh/allowed_signers
 ```
 
 ### Local git config
@@ -52,7 +62,7 @@ The shared `.gitconfig` uses `[include]` to pull in `~/.gitconfig.local` for use
 [user]
 	name = Your Name
 	email = your@email.com
-	signingkey = ~/.ssh/id_ed25519.pub
+	signingkey = ~/.ssh/id_ed25519_signing.pub
 ```
 
 ### Custom commands
