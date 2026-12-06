@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Copies files from the Mac into inbox/ on the PC or in its dev container: `send-to homelab|dev <file>...`.
+# The "Send to homelab/dev" Finder quick actions run it too, where stderr goes nowhere, so it also notifies.
+set -euo pipefail
+
+notify() {
+  # The message goes in as an argument, not into the script, so a file name can't break the AppleScript.
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "send-to"' -e 'end run' "$1" \
+    2>/dev/null || true
+}
+
+usage() {
+  echo "Usage: send-to homelab|dev <file>..." >&2
+  exit 64
+}
+
+[[ $# -ge 2 ]] || usage
+target="$1"
+shift
+
+case "$target" in
+  homelab)
+    rsh="ssh"
+    destination="pc:inbox/"
+    ;;
+  dev)
+    # Through podman exec, never into /var/lib/dev from the host: see olistic/home's pc/dev/README.md.
+    # No `~`: podman exec runs rsync without a shell, from the container's working directory, its home.
+    rsh="ssh dev@pc podman exec -i"
+    destination="dev:inbox/"
+    ;;
+  *) usage ;;
+esac
+
+count="$#"
+noun="files"
+[[ "$count" -eq 1 ]] && noun="file"
+
+if rsync -a --rsh="$rsh" -- "$@" "$destination"; then
+  notify "Sent $count $noun to $target"
+else
+  notify "Copy to $target failed: run send-to in a terminal for details"
+  exit 1
+fi

@@ -31,6 +31,7 @@ DIR_SYMLINKS=(
   .config/zed/settings.json
   .local/bin/herdr-dev-via
   .local/bin/pc-deploy
+  .local/bin/send-to
   .ssh/config
 )
 
