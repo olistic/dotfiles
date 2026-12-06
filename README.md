@@ -66,7 +66,13 @@ Finder can't ask for the key's passphrase, so store it in the keychain once:
 ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 ```
 
-If the quick actions don't show up after bootstrapping, enable them in System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders.
+After the first bootstrap, register the quick actions and restart Finder, which only reads them at launch:
+
+```bash
+/System/Library/CoreServices/pbs -update && killall Finder
+```
+
+Then right-click a file → Quick Actions → Customize… and enable them.
 
 ### Local git config
 
