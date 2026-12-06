@@ -54,6 +54,20 @@ Add the signing key to `~/.ssh/allowed_signers` for local signature verification
 echo "$(git config user.email) namespaces=\"git\" $(cut -d' ' -f1,2 ~/.ssh/id_ed25519_signing.pub)" >> ~/.ssh/allowed_signers
 ```
 
+### Copying files to and from the PC
+
+`send-to homelab|dev <file>...` copies files into `inbox/` on the PC or in its dev container. In Finder, select files and right-click → Quick Actions → **Send to homelab** or **Send to dev**.
+
+`fetch-from homelab|dev <path>...` copies files the other way, into `~/Downloads`, and reveals them in Finder. Paths are absolute or relative to the home there, without `~` (e.g. `fetch-from dev Projects/x/out.pdf`). The dev container can't reach the Mac, so copies always start here.
+
+Finder can't ask for the key's passphrase, so store it in the keychain once:
+
+```bash
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+```
+
+If the quick actions don't show up after bootstrapping, enable them in System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders.
+
 ### Local git config
 
 The shared `.gitconfig` uses `[include]` to pull in `~/.gitconfig.local` for user identity and other machine-specific settings. Create this file on each machine:

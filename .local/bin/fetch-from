@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Copies files from the PC or its dev container into ~/Downloads: `fetch-from homelab|dev <path>...`.
+# Paths are absolute or relative to the home there, without `~`. Needs Homebrew's rsync (see the Brewfile).
+set -euo pipefail
+
+usage() {
+  echo "Usage: fetch-from homelab|dev <path>..." >&2
+  exit 64
+}
+
+[[ $# -ge 2 ]] || usage
+target="$1"
+shift
+
+case "$target" in
+  homelab)
+    rsh="ssh"
+    host="pc"
+    ;;
+  dev)
+    # Read inside the container, as its own user, for the same reason as send-to.
+    rsh="ssh dev@pc podman exec -i"
+    host="dev"
+    ;;
+  *) usage ;;
+esac
+
+sources=()
+for path in "$@"; do
+  sources+=("$host:$path")
+done
+
+rsync -a --rsh="$rsh" -- "${sources[@]}" "$HOME/Downloads/"
+
+# Only macOS has `open -R`, which reveals the file in Finder.
+if [[ "$OSTYPE" == darwin* ]]; then
+  open -R "$HOME/Downloads/$(basename "${@: -1}")" || true
+fi

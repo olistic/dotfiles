@@ -29,10 +29,20 @@ DIR_SYMLINKS=(
   .config/starship.toml
   .config/zed/keymap.json
   .config/zed/settings.json
+  .local/bin/fetch-from
   .local/bin/herdr-dev-via
   .local/bin/pc-deploy
+  .local/bin/send-to
   .ssh/config
 )
+
+# Finder quick actions, only on macOS: the dev container runs this script too.
+if [[ "$OSTYPE" == darwin* ]]; then
+  DIR_SYMLINKS+=(
+    "Library/Services/Send to dev.workflow"
+    "Library/Services/Send to homelab.workflow"
+  )
+fi
 
 symlink() {
   local target="$1" link="$2"

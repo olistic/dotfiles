@@ -62,6 +62,8 @@ brew 'zsh-syntax-highlighting'
 
 # Install more recent versions of some macOS tools.
 brew 'vim'
+# macOS's rsync splits remote paths at spaces, which breaks fetch-from.
+brew 'rsync'
 
 # Install modern CLI replacements.
 brew 'bat'
