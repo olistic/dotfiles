@@ -23,6 +23,7 @@
 - `Brewfile` — Homebrew packages and casks
 - `macos.sh` — macOS defaults
 - `.local/bin/send-to` — copies files from the Mac into `inbox/` on the PC or in its dev container
+- `.local/bin/fetch-from` — the reverse: copies files from the PC or the dev container into `~/Downloads`
 - `Library/Services/*.workflow` — Finder quick actions that run `send-to`, symlinked only on macOS
 - `.githooks/pre-commit` — gitleaks secret scan, shared by every repo via `core.hooksPath`
 - `.github/workflows/lint.yml` — shellcheck, zsh parse-check, JSON validation, secret scan

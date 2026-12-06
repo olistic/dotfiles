@@ -29,6 +29,7 @@ DIR_SYMLINKS=(
   .config/starship.toml
   .config/zed/keymap.json
   .config/zed/settings.json
+  .local/bin/fetch-from
   .local/bin/herdr-dev-via
   .local/bin/pc-deploy
   .local/bin/send-to

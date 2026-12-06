@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
 
       - name: Lint bash scripts
-        run: shellcheck install.sh macos.sh .githooks/pre-commit .local/bin/send-to
+        run: shellcheck install.sh macos.sh .githooks/pre-commit .local/bin/fetch-from .local/bin/send-to
 
       # Sourced fragments have no shebang, so shellcheck needs the dialect
       # named explicitly. This is where the curly-quote MANPAGER bug lived.
