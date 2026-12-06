@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies files from the PC or its dev container into ~/Downloads: `fetch-from homelab|dev <path>...`.
-# Paths are relative to the home there, without `~`. Needs Homebrew's rsync (see the Brewfile).
+# Paths are absolute or relative to the home there, without `~`. Needs Homebrew's rsync (see the Brewfile).
 set -euo pipefail
 
 usage() {
