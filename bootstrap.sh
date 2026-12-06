@@ -35,6 +35,14 @@ DIR_SYMLINKS=(
   .ssh/config
 )
 
+# Finder quick actions, only on macOS: the dev container runs this script too.
+if [[ "$OSTYPE" == darwin* ]]; then
+  DIR_SYMLINKS+=(
+    "Library/Services/Send to dev.workflow"
+    "Library/Services/Send to homelab.workflow"
+  )
+fi
+
 symlink() {
   local target="$1" link="$2"
 
