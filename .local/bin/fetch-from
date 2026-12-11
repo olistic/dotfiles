@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Copies files from the PC or its dev container into ~/Downloads: `fetch-from homelab|dev <path>...`.
-# Paths are absolute or relative to the home there, without `~`. Needs Homebrew's rsync (see the Brewfile).
+# Copies files from the PC, its dev container or its personal Chrome into ~/Downloads:
+# `fetch-from homelab|dev|chrome <path>...`. Paths are absolute or relative to the home there, without `~`; for
+# chrome, relative to its Downloads folder. Needs Homebrew's rsync (see the Brewfile).
 set -euo pipefail
 
 usage() {
-  echo "Usage: fetch-from homelab|dev <path>..." >&2
+  echo "Usage: fetch-from homelab|dev|chrome <path>..." >&2
   exit 64
 }
 
@@ -22,11 +23,18 @@ case "$target" in
     rsh="ssh dev@pc podman exec -i"
     host="dev"
     ;;
+  chrome)
+    # On the host, as browser, which owns Chrome's profile: the container's /config/Downloads is this folder.
+    rsh="ssh"
+    host="browser@pc"
+    prefix="config/chrome/Downloads/"
+    ;;
   *) usage ;;
 esac
 
 sources=()
 for path in "$@"; do
+  [[ "$path" == /* ]] || path="${prefix:-}$path"
   sources+=("$host:$path")
 done
 
