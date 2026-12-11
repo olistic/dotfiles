@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Copies files from the PC or its dev container into ~/Downloads: `fetch-from homelab|dev <path>...`.
-# Paths are absolute or relative to the home there, without `~`. Needs Homebrew's rsync (see the Brewfile).
+# Copies files from the PC, its dev container or its personal Chrome into ~/Downloads:
+# `fetch-from homelab|dev|chrome <path>...`. Paths are absolute or relative to the home there, without `~`; for
+# chrome, relative to its Downloads folder, and only at home. Needs Homebrew's rsync (see the Brewfile).
 set -euo pipefail
 
 usage() {
-  echo "Usage: fetch-from homelab|dev <path>..." >&2
+  echo "Usage: fetch-from homelab|dev|chrome <path>..." >&2
   exit 64
 }
 
@@ -21,6 +22,12 @@ case "$target" in
     # Read inside the container, as its own user, for the same reason as send-to.
     rsh="ssh dev@pc podman exec -i"
     host="dev"
+    ;;
+  chrome)
+    # browser's key on the PC runs rrsync, read-only and rooted at Chrome's Downloads: see olistic/home's
+    # pc/browser/README.md. Only over the LAN, since Tailscale SSH ignores that key's restriction.
+    rsh="ssh"
+    host="browser@pc"
     ;;
   *) usage ;;
 esac
