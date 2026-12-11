@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copies files from the PC, its dev container or its personal Chrome into ~/Downloads:
 # `fetch-from homelab|dev|chrome <path>...`. Paths are absolute or relative to the home there, without `~`; for
-# chrome, relative to its Downloads folder. Needs Homebrew's rsync (see the Brewfile).
+# chrome, relative to its Downloads folder, and only at home. Needs Homebrew's rsync (see the Brewfile).
 set -euo pipefail
 
 usage() {
@@ -24,17 +24,16 @@ case "$target" in
     host="dev"
     ;;
   chrome)
-    # On the host, as browser, which owns Chrome's profile: the container's /config/Downloads is this folder.
+    # browser's key on the PC runs rrsync, read-only and rooted at Chrome's Downloads: see olistic/home's
+    # pc/browser/README.md. Only over the LAN, since Tailscale SSH ignores that key's restriction.
     rsh="ssh"
     host="browser@pc"
-    prefix="config/chrome/Downloads/"
     ;;
   *) usage ;;
 esac
 
 sources=()
 for path in "$@"; do
-  [[ "$path" == /* ]] || path="${prefix:-}$path"
   sources+=("$host:$path")
 done
 

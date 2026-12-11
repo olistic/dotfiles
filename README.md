@@ -58,9 +58,9 @@ echo "$(git config user.email) namespaces=\"git\" $(cut -d' ' -f1,2 ~/.ssh/id_ed
 
 `send-to homelab|dev <file>...` copies files into `inbox/` on the PC or in its dev container. In Finder, select files and right-click → Quick Actions → **Send to homelab** or **Send to dev**.
 
-`fetch-from homelab|dev|chrome <path>...` copies files the other way, into `~/Downloads`, and reveals them in Finder. Paths are absolute or relative to the home there, without `~` (e.g. `fetch-from dev Projects/x/out.pdf`); for `chrome`, the personal Chrome on the PC, relative to its Downloads folder (e.g. `fetch-from chrome invoice.pdf`). The dev container can't reach the Mac, so copies always start here.
+`fetch-from homelab|dev|chrome <path>...` copies files the other way, into `~/Downloads`, and reveals them in Finder. Paths are absolute or relative to the home there, without `~` (e.g. `fetch-from dev Projects/x/out.pdf`); for `chrome`, the personal Chrome on the PC, relative to its Downloads folder (e.g. `fetch-from chrome invoice.pdf`), and only at home. The dev container can't reach the Mac, so copies always start here.
 
-`chrome` logs in as `browser@pc`, the user Chrome runs as. Over the LAN that needs the Mac's key in `~browser/.ssh/authorized_keys` on the PC; over Tailscale SSH, the tailnet's SSH rules must allow `browser`.
+`chrome` logs in as `browser@pc`, the user Chrome runs as, with a key restricted to reading its Downloads folder: set it up as olistic/home's `pc/browser/README.md` says. It works only over the LAN: Tailscale SSH ignores the key's restriction, so the tailnet doesn't let anyone in as `browser`.
 
 Finder can't ask for the key's passphrase, so store it in the keychain once:
 
