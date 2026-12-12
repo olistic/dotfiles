@@ -40,3 +40,16 @@
 - Shell functions and variables use `snake_case`
 - Zsh `setopt` options use `snake_case` (e.g. `append_history`)
 - Git config keys use canonical camelCase (e.g. `autoSquash`, `autoStash`)
+
+## Code Review Rules
+
+This repo is public.
+
+- A secret, token, email address, host name or IP address committed instead of
+  kept in an untracked local file (`.extra`, `.gitconfig.local`).
+- A directory with runtime state symlinked wholesale instead of file by file.
+- A change to `.githooks/` that could block commits or skip the secret scan in
+  every repo.
+- Bash syntax in zsh files, or zsh syntax in bash files.
+- A file added without its entry in `bootstrap.sh` or `.github/workflows/lint.yml`
+  when it needs one.
