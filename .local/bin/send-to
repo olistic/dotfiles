@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies files from the Mac into inbox/ on the PC, in its dev container or in its personal Chrome's Downloads:
+# Copies files from the Mac into inbox/ on the PC, in its dev container or in its personal Chrome:
 # `send-to homelab|dev|chrome <file>...`.
 # The "Send to homelab/dev" Finder quick actions run it too, where stderr goes nowhere, so it also notifies.
 set -euo pipefail
@@ -31,8 +31,8 @@ case "$target" in
     destination="dev:inbox/"
     ;;
   chrome)
-    # browser's key on the PC runs rrsync rooted at Chrome's Downloads, so inbox/ lands in Downloads/inbox, where
-    # Chrome's file picker sees it. Only over the LAN: see fetch-from.
+    # browser's key on the PC runs rrsync rooted at the folder that holds Chrome's Downloads and inbox: see
+    # fetch-from. Chrome sees inbox/ as /config/inbox.
     rsh="ssh"
     destination="browser@pc:inbox/"
     ;;
