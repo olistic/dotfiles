@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copies files from the Mac into inbox/ on the PC or in its dev container: `send-to homelab|dev <file>...`.
+# Copies files from the Mac into inbox/ on the PC, in its dev container or in its personal Chrome:
+# `send-to homelab|dev|chrome <file>...`.
 # The "Send to homelab/dev" Finder quick actions run it too, where stderr goes nowhere, so it also notifies.
 set -euo pipefail
 
@@ -10,7 +11,7 @@ notify() {
 }
 
 usage() {
-  echo "Usage: send-to homelab|dev <file>..." >&2
+  echo "Usage: send-to homelab|dev|chrome <file>..." >&2
   exit 64
 }
 
@@ -28,6 +29,12 @@ case "$target" in
     # No `~`: podman exec runs rsync without a shell, from the container's working directory, its home.
     rsh="ssh dev@pc podman exec -i"
     destination="dev:inbox/"
+    ;;
+  chrome)
+    # browser's key on the PC runs rrsync rooted at the folder that holds Chrome's Downloads and inbox: see
+    # fetch-from. Chrome sees inbox/ as /config/inbox.
+    rsh="ssh"
+    destination="browser@pc:inbox/"
     ;;
   *) usage ;;
 esac

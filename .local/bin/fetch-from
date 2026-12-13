@@ -24,17 +24,19 @@ case "$target" in
     host="dev"
     ;;
   chrome)
-    # browser's key on the PC runs rrsync, read-only and rooted at Chrome's Downloads: see olistic/home's
-    # pc/browser/README.md. Only over the LAN, since Tailscale SSH ignores that key's restriction.
+    # browser's key on the PC runs rrsync rooted at the folder that holds Chrome's Downloads and inbox, apart from
+    # its profile: see olistic/home's pc/browser/README.md. Only over the LAN, since Tailscale SSH ignores that
+    # key's restriction.
     rsh="ssh"
     host="browser@pc"
+    prefix="Downloads/"
     ;;
   *) usage ;;
 esac
 
 sources=()
 for path in "$@"; do
-  sources+=("$host:$path")
+  sources+=("$host:${prefix:-}$path")
 done
 
 rsync -a --rsh="$rsh" -- "${sources[@]}" "$HOME/Downloads/"
