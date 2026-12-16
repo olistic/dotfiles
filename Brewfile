@@ -40,6 +40,7 @@ cask 'protonvpn'
 cask 'tailscale-app'
 
 # Install fonts.
+cask 'font-ia-writer-mono'
 cask 'font-jetbrains-mono-nerd-font'
 
 # Install media players.
