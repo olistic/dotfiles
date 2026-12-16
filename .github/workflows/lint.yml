@@ -37,7 +37,13 @@ jobs:
           zsh -n .zshrc
 
       - name: Validate JSON
-        run: jq -e . .claude/settings.json > /dev/null
+        run: |
+          jq -e . \
+            .claude/settings.json \
+            .config/herdr-app/settings.json \
+            .config/herdr-app/themes/*.json \
+            .config/herdr-app/layouts/*.json \
+            > /dev/null
 
       # Backstop for the pre-commit hook, which `--no-verify` can skip.
       - name: Install gitleaks
