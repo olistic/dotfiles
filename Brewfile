@@ -35,7 +35,8 @@ cask 'telegram'
 
 # Install security & privacy tools.
 cask 'keybase'
-cask 'little-snitch'
+# Pinned to 6 until there is a license for 7.
+cask 'little-snitch@6'
 cask 'protonvpn'
 cask 'tailscale-app'
 
