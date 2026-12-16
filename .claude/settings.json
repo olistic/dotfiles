@@ -183,5 +183,5 @@
   "teammateMode": "auto",
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "theme": "auto"
+  "theme": "light-ansi"
 }
