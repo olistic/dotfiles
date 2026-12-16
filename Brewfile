@@ -29,9 +29,7 @@ cask 'zoom'
 
 # Install messaging apps.
 cask 'discord'
-cask 'signal'
 cask 'slack'
-cask 'telegram'
 
 # Install security & privacy tools.
 cask 'keybase'
