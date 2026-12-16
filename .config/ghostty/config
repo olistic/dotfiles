@@ -2,8 +2,7 @@
 font-family = JetBrains Mono
 font-size = 14
 
-# Theme — auto-switches with macOS appearance
-theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+theme = Catppuccin Mocha
 background-opacity = 0.95
 background-blur = true
 
