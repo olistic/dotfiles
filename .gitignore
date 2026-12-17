@@ -17,6 +17,9 @@
 # Dependencies
 node_modules/
 
+# Vim netrw directory history
+.vim/.netrwhist
+
 # IDE
 .idea/
 .vscode/
