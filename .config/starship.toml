@@ -2,6 +2,7 @@
 # https://starship.rs/config
 
 format = """
+$hostname\
 $directory\
 $git_branch\
 $git_state\
@@ -16,6 +17,13 @@ $java\
 $solidity\
 $line_break\
 $character"""
+
+# Shown only where .zshrc sets SHOW_HOSTNAME: over SSH or in a container.
+[hostname]
+ssh_only = false
+detect_env_vars = ["SHOW_HOSTNAME"]
+format = "[$hostname]($style) "
+style = "yellow"
 
 [directory]
 style = "blue"
