@@ -25,7 +25,7 @@ DIR_SYMLINKS=(
   .claude/CLAUDE.md
   .claude/settings.json
   .config/ghostty/config
-  .config/herdr-app/layouts/reading.json
+  .config/herdr-app/layouts/olistic.json
   .config/herdr-app/mods/claude-history
   .config/herdr-app/mods/sun-theme
   .config/herdr-app/settings.json
