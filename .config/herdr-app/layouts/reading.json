@@ -228,36 +228,62 @@
           "window_drag": true
         },
         {
-          "id": "sidebar-lists",
+          "id": "sidebar-body",
           "type": "column",
           "children": [
             {
-              "id": "spaces",
-              "type": "block",
-              "content": {
-                "mod": "sheet-side",
-                "props": {
-                  "part": "spaces"
+              "id": "sidebar-lists",
+              "type": "column",
+              "children": [
+                {
+                  "id": "spaces",
+                  "type": "block",
+                  "content": {
+                    "mod": "sheet-side",
+                    "props": {
+                      "part": "spaces"
+                    }
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90
+                },
+                {
+                  "id": "agents",
+                  "type": "block",
+                  "content": {
+                    "mod": "sheet-side",
+                    "props": {
+                      "part": "agents"
+                    }
+                  },
+                  "size": {
+                    "weight": 1
+                  },
+                  "min": 90
                 }
+              ],
+              "divider": {
+                "width": 1,
+                "color": "border",
+                "hover": "accent",
+                "active": "accent"
               },
               "size": {
-                "weight": 1
-              },
-              "min": 90
+                "weight": 2
+              }
             },
             {
-              "id": "agents",
+              "id": "claude-history",
               "type": "block",
               "content": {
-                "mod": "sheet-side",
-                "props": {
-                  "part": "agents"
-                }
+                "mod": "claude-history"
               },
               "size": {
                 "weight": 1
               },
-              "min": 90
+              "min": 36
             }
           ],
           "divider": {
@@ -265,7 +291,8 @@
             "color": "border",
             "hover": "accent",
             "active": "accent"
-          }
+          },
+          "resizable": true
         },
         {
           "id": "sidebar-footer",

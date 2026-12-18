@@ -22,6 +22,7 @@
 - `install.sh` — installs Homebrew, Brewfile, runtimes via mise
 - `Brewfile` — Homebrew packages and casks
 - `macos.sh` — macOS defaults
+- `.config/herdr-app/mods/claude-history/` — Herdr sidebar panel listing closed Claude sessions in the selected space; click runs `claude --resume`. Needs the `sidebar-body` column in `layouts/reading.json`
 - `.local/bin/send-to` — copies files from the Mac into `inbox/` on the PC, in its dev container or in the PC's personal Chrome
 - `.local/bin/fetch-from` — the reverse: copies files from the PC, the dev container or the PC's personal Chrome into `~/Downloads`
 - `Library/Services/*.workflow` — Finder quick actions that run `send-to`, symlinked only on macOS
