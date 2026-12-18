@@ -18,6 +18,10 @@ test("returns null when nothing changes", () => {
   assert.equal(withAppearance(DARK, "dark"), null);
 });
 
+test("restores the space that Herdr drops when it saves a setting", () => {
+  assert.equal(withAppearance(DARK.replace('"dark" ', '"dark"'), "dark"), DARK);
+});
+
 test("adds a missing appearance", () => {
   assert.deepEqual(JSON.parse(withAppearance('{"zoom": 2}', "dark")), { zoom: 2, appearance: "dark" });
 });
