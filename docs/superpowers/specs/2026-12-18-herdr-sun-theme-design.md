@@ -52,6 +52,10 @@ and is always shown, which is what starts the mod.
 **Git.** `.gitattributes` gives `settings.json` a `clean` filter, defined in `.gitconfig`, that records `appearance` as
 `"light"` whatever the file says. A machine without the filter still works, and only sees the file as modified.
 
+Git also calls a file modified when its size changes, whatever the filter says, so the mod writes `"dark"` followed by one
+space to match the length of `"light"`. Two small limits remain: changing a Herdr setting at night drops that space, and
+pulling a commit that edits `settings.json` at night resets it to light. Both last until the next switch or restart.
+
 **Failures.** If the zone isn't in `zone.tab` (macOS may use an old alias), try the entry with the same city name. If
 there is none, or a read fails, log it to the console and leave the theme alone.
 
