@@ -41,6 +41,13 @@ autoload -Uz compinit; compinit
 # Case-insensitive completion.
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
+# Name the machine in the prompt when it isn't the one in front of me: the Mac
+# and the PC's dev container share these dotfiles and look the same otherwise.
+# `podman exec` sets no $SSH_CONNECTION, hence the check for a container.
+if [[ -n "$SSH_CONNECTION" || -f /run/.containerenv ]]; then
+  export SHOW_HOSTNAME=1
+fi
+
 # Initialize the prompt.
 eval "$(starship init zsh)"
 
