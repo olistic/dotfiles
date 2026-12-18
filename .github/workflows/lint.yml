@@ -46,6 +46,9 @@ jobs:
             .config/herdr-app/mods/*/mod.json \
             > /dev/null
 
+      - name: Test Herdr mods
+        run: node --test "tests/**/*.test.mjs"
+
       # Backstop for the pre-commit hook, which `--no-verify` can skip.
       - name: Install gitleaks
         env:
