@@ -183,9 +183,9 @@ test("throws on malformed settings", () => assert.throws(() => withAppearance("{
 
 - [ ] **Step 6: Place it.** In `reading.json`, `work-bottom` keeps its `id` and `size`, its `type` becomes `"block"`, and `"children": []` becomes `"content": { "mod": "sun-theme" }`, in the file's expanded formatting.
 
-- [ ] **Step 7: Wire it.** Add the mod's four files to `DIR_SYMLINKS` in alphabetical position, `.config/herdr-app/mods/*/mod.json` to the `jq` list, and to `AGENTS.md`: a Key files line for the mod, and a Gotchas line on the filter (a mode change never shows in git, on purpose).
+- [ ] **Step 7: Wire it.** Add the mod's folder to `DIR_SYMLINKS` in alphabetical position, `.config/herdr-app/mods/*/mod.json` to the `jq` list, and to `AGENTS.md`: a Key files line for the mod, and a Gotchas line on the filter (a mode change never shows in git, on purpose).
 
-- [ ] **Step 8: Verify.** Run the tests, `zsh -n bootstrap.sh`, the workflow's `jq` command, and `node --check` on `main.js`. Expected: all exit 0. Then run `bootstrap.sh -f` with `HOME` set to an empty scratchpad folder. Expected: four links under `.config/herdr-app/mods/sun-theme/`.
+- [ ] **Step 8: Verify.** Run the tests, `zsh -n bootstrap.sh`, the workflow's `jq` command, and `node --check` on `main.js`. Expected: all exit 0. Then run `bootstrap.sh -f` with `HOME` set to an empty scratchpad folder. Expected: `.config/herdr-app/mods/sun-theme` is a link to the repo's folder.
 
 - [ ] **Step 9: Commit** as `feat(herdr): switch the theme with the sun`.
 

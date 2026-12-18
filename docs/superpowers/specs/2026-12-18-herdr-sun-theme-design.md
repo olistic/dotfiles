@@ -59,7 +59,7 @@ pulling a commit that edits `settings.json` at night resets it to light. Both la
 **Failures.** If the zone isn't in `zone.tab` (macOS may use an old alias), try the entry with the same city name. If
 there is none, or a read fails, log it to the console and leave the theme alone.
 
-**Wiring.** Mod files in `bootstrap.sh`, `mod.json` in the lint workflow's JSON check, an `AGENTS.md` entry.
+**Wiring.** The mod's folder in `bootstrap.sh`, linked whole because Herdr rejects imports that resolve outside it, `mod.json` in the lint workflow's JSON check, an `AGENTS.md` entry.
 
 ## Testing
 

@@ -37,6 +37,7 @@
 - `core.hooksPath` is global, so `.githooks/pre-commit` runs in **every** repo. Repos that set their own `core.hooksPath` (husky) override it, but repos relying on `.git/hooks/` will not run those hooks
 - The pre-commit hook no-ops with a warning when `gitleaks` is missing, so a machine without it silently loses secret scanning
 - A change of `appearance` in `.config/herdr-app/settings.json` never shows in git: the `herdr-appearance` filter in `.gitconfig` always records `"light"`, because the sun-theme mod flips it twice a day
+- Herdr mods are symlinked as whole folders: Herdr resolves a mod's imports to their real paths and rejects any outside the mod's folder, so linking file by file breaks them
 
 ## Conventions
 
