@@ -28,6 +28,10 @@ node_modules/
 .claude/settings.local.json
 .claude/TODOS.md
 
+# Editor support that Herdr writes into every mod folder
+.config/herdr-app/mods/*/gpui-kit.d.ts
+.config/herdr-app/mods/*/jsconfig.json
+
 # Git worktrees
 .worktrees/
 
