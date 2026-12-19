@@ -26,6 +26,7 @@ DIR_SYMLINKS=(
   .claude/settings.json
   .config/ghostty/config
   .config/herdr-app/layouts/reading.json
+  .config/herdr-app/mods/claude-history
   .config/herdr-app/settings.json
   .config/herdr-app/themes/rose-pine-dawn.json
   .config/herdr-app/themes/rose-pine.json

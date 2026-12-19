@@ -43,6 +43,7 @@ jobs:
             .config/herdr-app/settings.json \
             .config/herdr-app/themes/*.json \
             .config/herdr-app/layouts/*.json \
+            .config/herdr-app/mods/*/mod.json \
             > /dev/null
 
       # Backstop for the pre-commit hook, which `--no-verify` can skip.
