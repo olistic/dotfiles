@@ -23,6 +23,7 @@
 - `Brewfile` — Homebrew packages and casks
 - `macos.sh` — macOS defaults
 - `.config/herdr-app/mods/claude-history/` — Herdr sidebar panel listing closed Claude sessions in the selected space; click runs `claude --resume`. Needs the `sidebar-body` column in `layouts/reading.json`
+- `.config/herdr-app/mods/sun-theme/` — Herdr mod that shows the light theme while the sun is up and the dark one otherwise. Runs from the `work-bottom` block in `layouts/reading.json`; tests in `tests/herdr-sun-theme/`
 - `.local/bin/send-to` — copies files from the Mac into `inbox/` on the PC, in its dev container or in the PC's personal Chrome
 - `.local/bin/fetch-from` — the reverse: copies files from the PC, the dev container or the PC's personal Chrome into `~/Downloads`
 - `Library/Services/*.workflow` — Finder quick actions that run `send-to`, symlinked only on macOS
@@ -35,6 +36,8 @@
 - `.duti` application silently no-ops if `duti` isn't installed yet (it's in the Brewfile, so it works on full `install.sh` runs)
 - `core.hooksPath` is global, so `.githooks/pre-commit` runs in **every** repo. Repos that set their own `core.hooksPath` (husky) override it, but repos relying on `.git/hooks/` will not run those hooks
 - The pre-commit hook no-ops with a warning when `gitleaks` is missing, so a machine without it silently loses secret scanning
+- A change of `appearance` in `.config/herdr-app/settings.json` never shows in git: the `herdr-appearance` filter in `.gitconfig` always records `"light"`, because the sun-theme mod flips it twice a day
+- Herdr mods are symlinked as whole folders: Herdr resolves a mod's imports to their real paths and rejects any outside the mod's folder, so linking file by file breaks them
 
 ## Conventions
 
