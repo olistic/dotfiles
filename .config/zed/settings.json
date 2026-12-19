@@ -63,6 +63,15 @@
     "model_parameters": [],
   },
 
+  // Remote projects
+  "ssh_connections": [
+    {
+      "host": "dev",
+      "args": [],
+      "projects": [{ "paths": ["/home/olistic/Projects"] }],
+    },
+  ],
+
   // Privacy
   "telemetry": {
     "diagnostics": false,
