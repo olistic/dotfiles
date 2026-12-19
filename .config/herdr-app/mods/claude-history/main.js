@@ -7,7 +7,6 @@ const LIMIT = 15;
 const POLL_MS = 30000;
 const HIDDEN_KEY = "claude-history.hidden";
 const BLOCK_ID = "claude-history";
-const COLUMN_ID = "sidebar-body";
 const EXPANDED_SIZE_KEY = "claude-history.expanded-size";
 // The heading's height: the title stays centered in it when folded.
 const COLLAPSED_PX = 36;
@@ -41,21 +40,17 @@ function activeSpaceFolders() {
   return { space, folders: [...new Set(folders.filter(Boolean))].sort() };
 }
 
-// The layout keeps the block's size, so collapsing survives restarts without state of our own.
+// Herdr keeps the block's size, so collapsing survives restarts without state of our own.
 const collapsed = () => (findNode(layout(), BLOCK_ID)?.size?.px ?? Infinity) <= COLLAPSED_PX;
 
-// Herdr locks dividers per column, so History sits alone in "sidebar-body" and folding locks that
-// column's divider; resize can't change `resizable`, so the whole tree goes through layout.set.
+// `layout.resize` saves to layouts/.state/; `layout.set` would rewrite the tracked layout file.
 function toggleCollapsed() {
-  const tree = JSON.parse(JSON.stringify(layout()));
-  const block = findNode(tree, BLOCK_ID);
-  const column = findNode(tree, COLUMN_ID);
-  if (!block || !column) return;
+  const block = findNode(layout(), BLOCK_ID);
+  if (!block) return;
   const folding = !collapsed();
   if (folding) setShared(EXPANDED_SIZE_KEY, block.size);
-  block.size = folding ? { px: COLLAPSED_PX } : shared(EXPANDED_SIZE_KEY) ?? { weight: 1 };
-  column.resizable = !folding;
-  run("layout.set", { layout: tree });
+  const size = folding ? { px: COLLAPSED_PX } : shared(EXPANDED_SIZE_KEY) ?? { weight: 1 };
+  run("layout.resize", { id: BLOCK_ID, ...size });
 }
 
 const hiddenIds = () => new Set(shared(HIDDEN_KEY) ?? []);
