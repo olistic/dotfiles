@@ -2,9 +2,11 @@ import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { agents, checking, closeOverlay, layout, openOverlay, panes, props, run, setShared, shared, spaces, theme, window } from "herdr";
 import { liveSessionIds, sessionFiles, sessionTitle } from "./claude.js";
+import { syncTabNames } from "./tab-sync.js";
 
 const LIMIT = 15;
 const POLL_MS = 30000;
+const SYNC_MS = 3000;
 const HIDDEN_KEY = "claude-history.hidden";
 const BLOCK_ID = "claude-history";
 const EXPANDED_SIZE_KEY = "claude-history.expanded-size";
@@ -62,6 +64,8 @@ export default class ClaudeHistory extends View {
     this.key = null;
     this.generation = 0;
     if (checking()) return;
+    // A timer, not render, so a /rename reaches the tab while the window is hidden too.
+    cx.timer.every(SYNC_MS, (cx) => syncTabNames(cx));
     cx.timer.every(POLL_MS, (cx) => { if (window()?.visible) this.refresh(cx); });
   }
 
