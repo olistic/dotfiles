@@ -2,11 +2,13 @@ import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { agents, checking, closeOverlay, layout, openOverlay, panes, props, run, setShared, shared, spaces, theme, window } from "herdr";
 import { liveSessionIds, sessionFiles, sessionTitle } from "./claude.js";
+import { dismissInterrupted, interruptedSessions, resumeInterrupted, trackRunning } from "./restart.js";
 import { syncTabNames } from "./tab-sync.js";
 
 const LIMIT = 15;
 const POLL_MS = 30000;
 const SYNC_MS = 3000;
+const TRACK_MS = 10000;
 const HIDDEN_KEY = "claude-history.hidden";
 const BLOCK_ID = "claude-history";
 const EXPANDED_SIZE_KEY = "claude-history.expanded-size";
@@ -61,11 +63,14 @@ export default class ClaudeHistory extends View {
   init(_props, cx) {
     if (props()?.menu) return;
     this.sessions = [];
+    this.live = new Set();
     this.key = null;
     this.generation = 0;
     if (checking()) return;
     // A timer, not render, so a /rename reaches the tab while the window is hidden too.
     cx.timer.every(SYNC_MS, (cx) => syncTabNames(cx));
+    cx.spawn(() => trackRunning());
+    cx.timer.every(TRACK_MS, (cx) => cx.spawn(() => trackRunning()));
     cx.timer.every(POLL_MS, (cx) => { if (window()?.visible) this.refresh(cx); });
   }
 
@@ -78,6 +83,7 @@ export default class ClaudeHistory extends View {
       const closed = files.filter(file => !live.has(file.id) && !hidden.has(file.id)).slice(0, LIMIT);
       const titles = await Promise.all(closed.map(file => sessionTitle(file.path)));
       if (generation !== this.generation) return;
+      this.live = live;
       this.sessions = closed.map((file, i) => ({ ...file, title: titles[i] ?? file.id.slice(0, 8) }));
       cx.notify();
     });
@@ -128,13 +134,29 @@ export default class ClaudeHistory extends View {
       .child(div().relative().size(15).child(this.chevron("up", folded)).child(this.chevron("down", !folded)));
   }
 
+  // In the heading, so a folded History still offers it.
+  resumeButton(t, waiting) {
+    const sessions = waiting.length === 1 ? "session" : "sessions";
+    return h_flex().id("claude-history-resume").h(22).pl(8).pr(2).gap(2).flex_none().items_center().rounded(7)
+      .bg(t.hover).text_color(t.foreground).cursor_pointer()
+      .tooltip(`Resume the ${waiting.length} Claude ${sessions} the restart closed`)
+      .on_click((_e, cx) => { cx.stop_propagation(); cx.spawn(() => resumeInterrupted(waiting)); })
+      .child(`Resume ${waiting.length}`)
+      .child(h_flex().id("claude-history-resume-dismiss").size(18).items_center().justify_center().rounded(5)
+        .text_color(t.dim).hover(s => s.text_color(t.foreground)).tooltip("Dismiss")
+        .on_click((_e, cx) => { cx.stop_propagation(); dismissInterrupted(); })
+        .child("×"));
+  }
+
   heading(t, folded) {
+    const waiting = interruptedSessions().filter(session => !this.live.has(session.id));
     return h_flex().id("claude-history-heading").h(COLLAPSED_PX).flex_none().mx(8).px(8).gap(6).items_center()
       .text_size(11.5).font_medium().text_color(t.dim).cursor_pointer()
       .on_click(toggleCollapsed)
       .child("History")
       .when(this.sessions.length > 0, el => el.child(div().opacity(0.8).child(String(this.sessions.length))))
       .child(div().flex_1())
+      .when(waiting.length > 0, el => el.child(this.resumeButton(t, waiting)))
       .child(this.toggleButton(t, folded));
   }
 
