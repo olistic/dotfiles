@@ -1,16 +1,9 @@
-import { agents, hc, home, readTextFile, run, spaces } from "herdr";
+import { agents, run, spaces } from "herdr";
+import { sessionRecord } from "./claude.js";
 import { tabNameFor } from "./tab-name.js";
 
 // Terminal address → the title last acted on; undefined asks for another look.
 const seenTitles = new Map();
-
-async function sessionRecord(address) {
-  const result = await hc(["get", address, "--json"]);
-  if (result.code !== 0) return null;
-  const pid = JSON.parse(result.stdout).foreground?.pid;
-  const text = pid && await readTextFile(`${home()}/.claude/sessions/${pid}.json`);
-  return text ? JSON.parse(text) : null;
-}
 
 const findTab = id => spaces().flatMap(space => space.tabs).find(tab => tab.id === id);
 

@@ -1,4 +1,4 @@
-import { exec, home } from "herdr";
+import { exec, hc, home, readTextFile } from "herdr";
 
 const TAIL_BYTES = 262144;
 const HEAD_BYTES = 65536;
@@ -61,4 +61,13 @@ export async function sessionTitle(path) {
   let title = latest("custom-title")?.customTitle ?? latest("ai-title")?.aiTitle;
   if (!title) title = firstPrompt(parseLines((await exec("head", ["-c", String(HEAD_BYTES), path])).stdout));
   return title ? title.replace(/\s+/g, " ").trim().slice(0, TITLE_LENGTH) : null;
+}
+
+/** The ~/.claude/sessions/<pid>.json of the Claude in a terminal of this computer, or null. */
+export async function sessionRecord(terminal) {
+  const result = await hc(["get", terminal, "--json"]);
+  if (result.code !== 0) return null;
+  const pid = JSON.parse(result.stdout).foreground?.pid;
+  const text = pid && await readTextFile(`${home()}/.claude/sessions/${pid}.json`);
+  return text ? JSON.parse(text) : null;
 }
