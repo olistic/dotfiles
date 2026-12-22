@@ -182,8 +182,8 @@
     }
   },
   "skipWorkflowUsageWarning": true,
+  "theme": "light-ansi",
   "teammateMode": "auto",
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true,
-  "theme": "light-ansi"
+  "agentPushNotifEnabled": true
 }
