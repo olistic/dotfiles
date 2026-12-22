@@ -32,8 +32,7 @@ function ended(session) {
   return live && pane.app !== "claude-code";
 }
 
-/** Remembers which Claude sessions run where, and which a herdr-core restart closed. */
-export async function trackRunning() {
+async function trackOnce() {
   // Without the layout every pane looks closed, and every session would look ended.
   if (machines().find(machine => machine.name === null)?.layout !== "ready") return;
   const startedAt = await coreStartedAt();
@@ -43,6 +42,25 @@ export async function trackRunning() {
   if (interrupted.length > 0) setShared(INTERRUPTED_KEY, mergeInterrupted(interruptedSessions(), interrupted));
   // Every setShared re-renders every mod, so write only a change.
   if (JSON.stringify(snapshot) !== JSON.stringify(previous)) setShared(SNAPSHOT_KEY, snapshot);
+}
+
+let tracking = null;
+let trackAgain = false;
+
+/** Remembers which Claude sessions run where, and which a herdr-core restart closed. */
+export function trackRunning() {
+  // One pass at a time, or two could each write a snapshot from a different moment.
+  if (tracking) {
+    trackAgain = true;
+    return tracking;
+  }
+  tracking = (async () => {
+    do {
+      trackAgain = false;
+      await trackOnce();
+    } while (trackAgain);
+  })().finally(() => { tracking = null; });
+  return tracking;
 }
 
 /** Sessions a restart closed that nobody has resumed or dismissed yet. */

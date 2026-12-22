@@ -7,8 +7,6 @@ import { syncTabNames } from "./tab-sync.js";
 
 const LIMIT = 15;
 const POLL_MS = 30000;
-const SYNC_MS = 3000;
-const TRACK_MS = 10000;
 const HIDDEN_KEY = "claude-history.hidden";
 const BLOCK_ID = "claude-history";
 const EXPANDED_SIZE_KEY = "claude-history.expanded-size";
@@ -67,10 +65,6 @@ export default class ClaudeHistory extends View {
     this.key = null;
     this.generation = 0;
     if (checking()) return;
-    // A timer, not render, so a /rename reaches the tab while the window is hidden too.
-    cx.timer.every(SYNC_MS, (cx) => syncTabNames(cx));
-    cx.spawn(() => trackRunning());
-    cx.timer.every(TRACK_MS, (cx) => cx.spawn(() => trackRunning()));
     cx.timer.every(POLL_MS, (cx) => { if (window()?.visible) this.refresh(cx); });
   }
 
@@ -96,6 +90,18 @@ export default class ClaudeHistory extends View {
     if (key === this.key || checking()) return;
     this.key = key;
     this.refresh(cx);
+  }
+
+  // Herdr re-renders on every change to spaces, tabs, panes and agents; these are the ones that matter.
+  watchClaudes(cx) {
+    if (checking()) return;
+    const tabs = spaces().map(space => space.tabs.map(tab => tab.id));
+    const claudes = agents().map(agent => [agent.address, agent.title]);
+    const key = JSON.stringify([tabs, panes().map(pane => [pane.pane, pane.terminal, pane.app]), claudes]);
+    if (key === this.claudesKey) return;
+    this.claudesKey = key;
+    syncTabNames(cx);
+    cx.spawn(() => trackRunning());
   }
 
   reopen(session) {
@@ -169,6 +175,7 @@ export default class ClaudeHistory extends View {
   render(cx) {
     const t = theme();
     if (props()?.menu) return this.menu(t);
+    this.watchClaudes(cx);
     if (sidebarFolded()) return div().size_full();
     this.refreshOnChange(cx);
     const folded = collapsed();
